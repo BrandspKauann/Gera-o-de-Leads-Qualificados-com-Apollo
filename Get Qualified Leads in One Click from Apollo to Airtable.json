@@ -1,0 +1,241 @@
+{
+  "name": "Get Qualified Leads in One Click from Apollo to Airtable",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "03eabaeb-ad13-4764-98de-183325e32cbd",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        944,
+        448
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ab7e33d5-986e-4fba-b4d0-bc47bcd1cf82",
+              "name": "first_name",
+              "type": "string",
+              "value": "={{ $json.first_name }}"
+            },
+            {
+              "id": "f29e8cf7-3cd0-4ffc-a071-96be9dd1da50",
+              "name": "last_name",
+              "type": "string",
+              "value": "={{ $json.last_name }}"
+            },
+            {
+              "id": "54ee5cec-ccaf-4f34-8030-d17206abef5d",
+              "name": "email",
+              "type": "string",
+              "value": "={{ $json.email }}"
+            },
+            {
+              "id": "daf1fa7c-a7fc-4b96-8184-a5569b9ab9a0",
+              "name": "email_status",
+              "type": "string",
+              "value": "={{ $json.email_status }}"
+            },
+            {
+              "id": "2c7e31e5-42a2-4295-ae8b-108d8a7d409a",
+              "name": "linkedin_url",
+              "type": "string",
+              "value": "={{ $json.linkedin_url }}"
+            },
+            {
+              "id": "4002f912-0581-4219-8443-96c13133dc76",
+              "name": "headline",
+              "type": "string",
+              "value": "={{ $json.headline }}"
+            },
+            {
+              "id": "fa92887f-fff5-4ee4-9b80-05115b83f718",
+              "name": "organization",
+              "type": "string",
+              "value": "={{ $json.organization_name }}"
+            },
+            {
+              "id": "c274e875-6a53-484a-87b1-3c672101603f",
+              "name": "organization_website",
+              "type": "string",
+              "value": "={{ $json.organization_website_url }}"
+            },
+            {
+              "id": "af6208a2-d064-471b-a417-7d96e9d05803",
+              "name": "organization_linkedin_url",
+              "type": "string",
+              "value": "={{ $json.organization_linkedin_url }}"
+            },
+            {
+              "id": "d61f2ddb-4c50-4548-8a7f-08261c60c429",
+              "name": "current_job_title",
+              "type": "string",
+              "value": "={{ $json.title }}"
+            },
+            {
+              "id": "838c77f2-618e-43b2-9df6-e5e1bde39105",
+              "name": "country",
+              "type": "string",
+              "value": "={{ $json.country }}"
+            },
+            {
+              "id": "9dc784cf-ae01-44e3-afed-16a95192bf71",
+              "name": "city",
+              "type": "string",
+              "value": "={{ $json.city }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e7df072c-fba8-4dc2-94ce-ae20a135a633",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1632,
+        448
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "content": "## Lead Generation\nGet thousands of enriched leads in seconds.",
+        "height": 520,
+        "width": 1200,
+        "color": 5
+      },
+      "id": "3aaa9ea7-0c5d-4ea3-aa10-6cd0125ea91a",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        864,
+        240
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "url": "=https://api.apify.com/v2/acts/code_crafter~apollo-io-scraper/run-sync-get-dataset-items?token=apify_api_hF7EdvVLnjalbT3odO6EhCbgqPZJbI2IMi56",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n    \"getPersonalEmails\": true,\n    \"getWorkEmails\": true,\n    \"totalRecords\": 500,\n    \"url\": \"https://app.apollo.io/#/people?page=1&organizationIndustryTagIds[]=5567ce9d7369643bc19c0000&organizationLocations[]=S%C3%A3o%20Paulo%2C%20Brazil&organizationNumEmployeesRanges[]=1%2C10&sortByField=%5Bnone%5D&sortAscending=false&contactEmailStatusV2[]=verified\"\n}",
+        "options": {}
+      },
+      "id": "42e3f6de-4ec4-46a7-a7f9-c028d27a677b",
+      "name": "Scrape Leads",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1168,
+        448
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "content": "## 🚨 readMeFirst 🚨\nThis template is built by [Not Another Marketer](https://notanothermarketer.com)\n\nStep-by-step setup guide: https://notanothermarketer.gitbook.io/\n\nAny questions? [Reach out on X](https://x.com/notanothermrktr) ",
+        "height": 180,
+        "width": 460,
+        "color": 3
+      },
+      "id": "ff009ef3-c7da-460a-80e5-ba1330631c00",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        384,
+        240
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "231ec40a-bd12-46e2-ab6b-a8c4d6728983",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.email }}",
+              "rightValue": ""
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "0915cea5-746a-4dde-9208-885e08644ae2",
+      "name": "Filter leads without email",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1392,
+        448
+      ],
+      "typeVersion": 2.2
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Edit Fields": {
+      "main": [
+        []
+      ]
+    },
+    "Scrape Leads": {
+      "main": [
+        [
+          {
+            "node": "Filter leads without email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter leads without email": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Scrape Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "3e944004-4641-4d89-8d59-8d56b1dab70a",
+  "meta": {
+    "templateId": "3435",
+    "templateCredsSetupCompleted": true,
+    "instanceId": "734d140af23b2d643175e3a9d97bc76bc66165b069280152df2bf12208daeb48"
+  },
+  "id": "gvNm8HNmNqDWefks",
+  "tags": []
+}

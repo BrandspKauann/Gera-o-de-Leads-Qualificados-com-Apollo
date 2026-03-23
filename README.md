@@ -151,14 +151,3 @@ Maximizar a qualidade dos leads coletados.
 * Pronto para escala e reaproveitamento
 
 ---
-
-## ✅ Conclusão
-
-Este workflow é uma **base sólida de prospecção automatizada**, ideal para quem deseja:
-
-* Criar SDRs de IA
-* Alimentar CRMs automaticamente
-* Construir SaaS de outbound
-* Demonstrar domínio técnico em integrações no n8n
-
-> Um exemplo prático de como transformar dados brutos do Apollo em **leads prontos para ação**.
